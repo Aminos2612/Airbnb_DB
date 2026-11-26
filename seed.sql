@@ -30,28 +30,29 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- =========================================================
 -- 1) USERS (20 rows)
+-- Passwords are stored as bcrypt hashes (demo password for every user: password123)
 -- =========================================================
 INSERT INTO users (id, name, email, password, phone, created_at) VALUES
-(1,'Alice Johnson','alice@example.com','pwd123','+1-555-0001','2023-01-01 10:00:00'),
-(2,'Bob Smith','bob@example.com','pwd123','+1-555-0002','2023-01-05 11:00:00'),
-(3,'Charlie Brown','charlie@example.com','pwd123','+1-555-0003','2023-01-10 09:30:00'),
-(4,'Diana Prince','diana@example.com','pwd123','+1-555-0004','2023-01-12 14:15:00'),
-(5,'Ethan Clark','ethan@example.com','pwd123','+1-555-0005','2023-01-20 16:45:00'),
-(6,'Fiona Davis','fiona@example.com','pwd123','+1-555-0006','2023-02-01 10:20:00'),
-(7,'George Miller','george@example.com','pwd123','+1-555-0007','2023-02-05 18:00:00'),
-(8,'Hannah Wilson','hannah@example.com','pwd123','+1-555-0008','2023-02-10 08:50:00'),
-(9,'Ian Gupta','ian@example.com','pwd123','+91-90000-0009','2023-02-15 12:10:00'),
-(10,'Julia Clark','julia@example.com','pwd123','+49-170-0010','2023-02-18 19:30:00'),
-(11,'Kevin Lee','kevin@example.com','pwd123','+1-555-0011','2023-03-01 09:00:00'),
-(12,'Laura Gomez','laura@example.com','pwd123','+34-600-0012','2023-03-05 13:25:00'),
-(13,'Mark Novak','mark@example.com','pwd123','+44-700-0013','2023-03-10 15:40:00'),
-(14,'Nina Rossi','nina@example.com','pwd123','+39-380-0014','2023-03-15 17:55:00'),
-(15,'Oscar Diaz','oscar@example.com','pwd123','+34-600-0015','2023-03-20 11:10:00'),
-(16,'Paula Schmidt','paula@example.com','pwd123','+49-170-0016','2023-03-25 20:05:00'),
-(17,'Quinn Parker','quinn@example.com','pwd123','+1-555-0017','2023-04-01 07:45:00'),
-(18,'Rhea Kapoor','rhea@example.com','pwd123','+91-90000-0018','2023-04-05 09:15:00'),
-(19,'Sam Turner','sam@example.com','pwd123','+1-555-0019','2023-04-08 16:35:00'),
-(20,'Tina Müller','tina@example.com','pwd123','+49-170-0020','2023-04-12 21:10:00');
+(1,'Alice Johnson','alice@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0001','2023-01-01 10:00:00'),
+(2,'Bob Smith','bob@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0002','2023-01-05 11:00:00'),
+(3,'Charlie Brown','charlie@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0003','2023-01-10 09:30:00'),
+(4,'Diana Prince','diana@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0004','2023-01-12 14:15:00'),
+(5,'Ethan Clark','ethan@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0005','2023-01-20 16:45:00'),
+(6,'Fiona Davis','fiona@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0006','2023-02-01 10:20:00'),
+(7,'George Miller','george@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0007','2023-02-05 18:00:00'),
+(8,'Hannah Wilson','hannah@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0008','2023-02-10 08:50:00'),
+(9,'Ian Gupta','ian@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+91-90000-0009','2023-02-15 12:10:00'),
+(10,'Julia Clark','julia@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+49-170-0010','2023-02-18 19:30:00'),
+(11,'Kevin Lee','kevin@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0011','2023-03-01 09:00:00'),
+(12,'Laura Gomez','laura@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+34-600-0012','2023-03-05 13:25:00'),
+(13,'Mark Novak','mark@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+44-700-0013','2023-03-10 15:40:00'),
+(14,'Nina Rossi','nina@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+39-380-0014','2023-03-15 17:55:00'),
+(15,'Oscar Diaz','oscar@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+34-600-0015','2023-03-20 11:10:00'),
+(16,'Paula Schmidt','paula@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+49-170-0016','2023-03-25 20:05:00'),
+(17,'Quinn Parker','quinn@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0017','2023-04-01 07:45:00'),
+(18,'Rhea Kapoor','rhea@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+91-90000-0018','2023-04-05 09:15:00'),
+(19,'Sam Turner','sam@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+1-555-0019','2023-04-08 16:35:00'),
+(20,'Tina Müller','tina@example.com','$2b$10$1UctxwYDbK4UYyJQKqx58.SttI3sHcmchmHnB9uUmgeWFzrY4Nk7u','+49-170-0020','2023-04-12 21:10:00');
 
 -- =========================================================
 -- 2) HOSTS (10 rows, users 1–10)
@@ -191,10 +192,10 @@ INSERT INTO property_amenities (id, property_id, amenity_id) VALUES
 (42,20,2);
 
 -- =========================================================
--- 7) CALENDARS (>=20 rows – 2 dates per first 10 properties)
+-- 7) CALENDARS (24 rows; is_available = 0 when the date is booked or blocked by the host)
 -- =========================================================
 INSERT INTO calendars (id, property_id, available_date, is_available) VALUES
-(1,1,'2025-01-10',1),
+(1,1,'2025-01-10',0),
 (2,1,'2025-01-11',0),
 (3,2,'2025-01-10',1),
 (4,2,'2025-01-11',1),
@@ -210,100 +211,60 @@ INSERT INTO calendars (id, property_id, available_date, is_available) VALUES
 (14,7,'2025-03-06',1),
 (15,8,'2025-03-10',1),
 (16,8,'2025-03-11',1),
-(17,9,'2025-04-01',1),
+(17,9,'2025-04-01',0),
 (18,9,'2025-04-02',0),
 (19,10,'2025-04-05',1),
 (20,10,'2025-04-06',1),
-(21,11,'2025-05-01',1),
-(22,12,'2025-05-02',1),
+(21,11,'2025-05-01',0),
+(22,12,'2025-05-02',0),
 (23,13,'2025-05-03',1),
 (24,14,'2025-05-04',1);
 
 -- =========================================================
--- 8) BOOKINGS (20 rows)
+-- 8) BOOKINGS (24 rows)
+-- total_price = nights x price_per_night
 -- =========================================================
 INSERT INTO bookings (id, guest_id, property_id, checkin_date, checkout_date, total_price, status, created_at) VALUES
 (1,1,1,'2025-01-10','2025-01-12',240.00,'completed','2024-12-15 10:00:00'),
 (2,2,3,'2025-02-01','2025-02-04',750.00,'completed','2024-12-20 09:30:00'),
-(3,3,5,'2025-03-01','2025-03-05',880.00,'booked','2025-01-10 11:00:00'),
-(4,4,2,'2025-01-15','2025-01-17',360.00,'cancelled','2024-12-18 15:20:00'),
+(3,3,5,'2025-03-01','2025-03-05',880.00,'completed','2025-01-10 11:00:00'),
+(4,4,2,'2025-01-15','2025-01-17',160.00,'cancelled','2024-12-18 15:20:00'),
 (5,5,4,'2025-02-10','2025-02-14',760.00,'completed','2025-01-05 16:40:00'),
 (6,6,6,'2025-02-20','2025-02-22',190.00,'completed','2025-01-15 09:15:00'),
-(7,7,7,'2025-03-10','2025-03-13',780.00,'booked','2025-01-20 10:10:00'),
+(7,7,7,'2025-03-10','2025-03-13',780.00,'completed','2025-01-20 10:10:00'),
 (8,8,8,'2025-03-15','2025-03-18',330.00,'completed','2025-01-22 11:05:00'),
 (9,9,9,'2025-04-01','2025-04-03',260.00,'completed','2025-01-25 12:00:00'),
-(10,10,10,'2025-04-05','2025-04-07',150.00,'cancelled','2025-01-28 13:00:00'),
+(10,10,10,'2025-04-05','2025-04-07',360.00,'cancelled','2025-01-28 13:00:00'),
 (11,11,11,'2025-05-01','2025-05-04',270.00,'completed','2025-02-01 14:00:00'),
 (12,12,12,'2025-05-02','2025-05-06',560.00,'completed','2025-02-03 15:00:00'),
-(13,13,13,'2025-05-10','2025-05-14',600.00,'booked','2025-02-05 16:00:00'),
+(13,13,13,'2025-05-10','2025-05-14',600.00,'completed','2025-02-05 16:00:00'),
 (14,14,14,'2025-06-01','2025-06-03',340.00,'completed','2025-02-07 17:00:00'),
 (15,15,15,'2025-06-05','2025-06-09',840.00,'completed','2025-02-09 18:00:00'),
 (16,16,16,'2025-06-10','2025-06-12',260.00,'completed','2025-02-11 19:00:00'),
-(17,17,17,'2025-06-15','2025-06-18',900.00,'booked','2025-02-13 20:00:00'),
+(17,17,17,'2025-06-15','2025-06-18',900.00,'completed','2025-02-13 20:00:00'),
 (18,18,18,'2025-07-01','2025-07-04',570.00,'completed','2025-02-15 21:00:00'),
 (19,19,19,'2025-07-10','2025-07-13',720.00,'completed','2025-02-17 22:00:00'),
-(20,20,20,'2025-07-15','2025-07-18',225.00,'completed','2025-02-19 23:00:00');
-
-
-SELECT id FROM bookings ORDER BY id;
-
-SELECT id FROM bookings ORDER BY id;
-
-SELECT COUNT(*) FROM bookings;
-
-INSERT INTO bookings (guest_id, property_id, checkin_date, checkout_date, total_price, status)
-VALUES
-(1,1,'2025-01-10','2025-01-12',240.00,'completed'),
-(2,2,'2025-01-15','2025-01-18',450.00,'completed'),
-(3,3,'2025-01-20','2025-01-22',300.00,'completed'),
-(4,4,'2025-02-01','2025-02-05',800.00,'booked'),
-(5,5,'2025-02-10','2025-02-12',220.00,'completed'),
-(6,6,'2025-02-14','2025-02-18',760.00,'completed'),
-(7,7,'2025-02-20','2025-02-23',360.00,'completed'),
-(8,8,'2025-03-01','2025-03-04',540.00,'booked'),
-(9,9,'2025-03-05','2025-03-07',280.00,'completed'),
-(10,10,'2025-03-10','2025-03-14',760.00,'completed'),
-(11,11,'2025-03-15','2025-03-19',880.00,'completed'),
-(12,12,'2025-03-20','2025-03-24',330.00,'completed'),
-(13,13,'2025-03-25','2025-03-28',260.00,'completed'),
-(14,14,'2025-03-29','2025-04-01',450.00,'booked'),
-(15,15,'2025-04-02','2025-04-06',900.00,'completed'),
-(16,16,'2025-04-07','2025-04-10',570.00,'completed'),
-(17,17,'2025-04-11','2025-04-14',720.00,'completed'),
-(18,18,'2025-04-15','2025-04-17',225.00,'completed'),
-(19,19,'2025-04-18','2025-04-21',310.00,'completed'),
-(20,20,'2025-04-22','2025-04-25',660.00,'completed');
-
-
-SELECT id FROM bookings ORDER BY id;
-
-INSERT INTO payments (booking_id, amount, payment_method, paid_at)
-SELECT id,
-       total_price,
-       IF(RAND()>0.5,'card','paypal'),
-       DATE_ADD(checkout_date, INTERVAL 1 DAY)
-FROM bookings;
-
-SELECT * FROM payments;
-
-
-
+(20,20,20,'2025-07-15','2025-07-18',225.00,'completed','2025-02-19 23:00:00'),
+(21,1,5,'2025-08-01','2025-08-04',660.00,'completed','2025-07-01 10:00:00'),
+(22,3,13,'2025-08-10','2025-08-12',300.00,'completed','2025-07-05 12:00:00'),
+(23,7,2,'2026-12-20','2026-12-23',240.00,'booked','2026-10-15 09:00:00'),
+(24,12,17,'2027-01-05','2027-01-07',600.00,'booked','2026-10-20 18:00:00');
 
 
 -- =========================================================
--- 9) PAYMENTS (20 rows, one per booking)
+-- 9) PAYMENTS (24 rows, one per booking)
 -- =========================================================
 INSERT INTO payments (booking_id, amount, payment_method, paid_at) VALUES
 (1,240.00,'card','2024-12-16 10:00:00'),
 (2,750.00,'paypal','2024-12-21 09:30:00'),
 (3,880.00,'card','2025-01-11 11:00:00'),
-(4,360.00,'card','2024-12-19 15:20:00'),
+(4,160.00,'card','2024-12-19 15:20:00'),
 (5,760.00,'paypal','2025-01-06 16:40:00'),
 (6,190.00,'card','2025-01-16 09:15:00'),
 (7,780.00,'card','2025-01-21 10:10:00'),
 (8,330.00,'paypal','2025-01-23 11:05:00'),
 (9,260.00,'card','2025-01-26 12:00:00'),
-(10,150.00,'card','2025-01-29 13:00:00'),
+(10,360.00,'card','2025-01-29 13:00:00'),
 (11,270.00,'card','2025-02-02 14:00:00'),
 (12,560.00,'paypal','2025-02-04 15:00:00'),
 (13,600.00,'card','2025-02-06 16:00:00'),
@@ -313,23 +274,27 @@ INSERT INTO payments (booking_id, amount, payment_method, paid_at) VALUES
 (17,900.00,'card','2025-02-14 20:00:00'),
 (18,570.00,'paypal','2025-02-16 21:00:00'),
 (19,720.00,'card','2025-02-18 22:00:00'),
-(20,225.00,'card','2025-02-20 23:00:00');
+(20,225.00,'card','2025-02-20 23:00:00'),
+(21,660.00,'card','2025-07-02 10:00:00'),
+(22,300.00,'paypal','2025-07-06 12:00:00'),
+(23,240.00,'card','2026-10-16 09:00:00'),
+(24,600.00,'paypal','2026-10-21 18:00:00');
 
 
 -- =========================================================
--- 10) PLATFORM_COMMISSIONS (20 rows)
+-- 10) PLATFORM_COMMISSIONS (24 rows, one per booking)
 -- =========================================================
 INSERT INTO platform_commissions (id, booking_id, guest_fee, host_fee) VALUES
 (1,1,24.00,12.00),
 (2,2,75.00,30.00),
 (3,3,88.00,35.00),
-(4,4,36.00,15.00),
+(4,4,16.00,6.40),
 (5,5,76.00,30.00),
 (6,6,19.00,8.00),
 (7,7,78.00,32.00),
 (8,8,33.00,14.00),
 (9,9,26.00,11.00),
-(10,10,15.00,6.00),
+(10,10,36.00,14.40),
 (11,11,27.00,10.00),
 (12,12,56.00,22.00),
 (13,13,60.00,24.00),
@@ -339,7 +304,11 @@ INSERT INTO platform_commissions (id, booking_id, guest_fee, host_fee) VALUES
 (17,17,90.00,36.00),
 (18,18,57.00,23.00),
 (19,19,72.00,29.00),
-(20,20,22.50,9.00);
+(20,20,22.50,9.00),
+(21,21,66.00,26.40),
+(22,22,30.00,12.00),
+(23,23,24.00,9.60),
+(24,24,60.00,24.00);
 
 -- =========================================================
 -- 11) INCOMES (20 rows, host earnings)
@@ -368,29 +337,29 @@ INSERT INTO incomes (id, host_id, year, month, income) VALUES
 
 -- =========================================================
 -- 12) REVIEWS (20 rows)
--- reviewer_id → guests.id, reviewed_id → hosts.id, property_id → properties.id
+-- One review per completed stay: reviewer_id = booking guest, reviewed_id = property host
 -- =========================================================
 INSERT INTO reviews (id, reviewer_id, reviewed_id, property_id, rating, comment, created_at) VALUES
 (1,1,1,1,5,'Amazing loft, very clean.','2025-01-13 10:00:00'),
 (2,2,2,3,4,'Nice beach house, a bit noisy.','2025-02-05 11:00:00'),
 (3,3,3,5,5,'Beautiful view of Eiffel Tower.','2025-03-06 12:00:00'),
-(4,4,1,2,4,'Good location, small bathroom.','2025-01-18 09:30:00'),
-(5,5,4,7,5,'Excellent host and flat.','2025-02-15 14:20:00'),
-(6,6,5,9,4,'Compact but convenient stay.','2025-03-01 15:45:00'),
-(7,7,6,11,5,'Loved the beach hut!','2025-03-10 16:30:00'),
-(8,8,7,13,4,'Great loft, good for work.','2025-03-20 18:10:00'),
-(9,9,8,15,5,'Beautiful canal house.','2025-04-03 19:00:00'),
-(10,10,9,17,5,'Luxury stay with marina view.','2025-04-07 20:45:00'),
-(11,11,10,19,4,'Nice Kensington flat.','2025-05-03 09:00:00'),
-(12,12,2,4,4,'Enjoyed the skyline view.','2025-05-05 10:10:00'),
-(13,13,3,6,5,'Artistic and cozy studio.','2025-05-08 11:20:00'),
-(14,14,4,8,3,'Room was okay, bit small.','2025-05-10 12:30:00'),
-(15,15,5,10,5,'Traditional house was amazing.','2025-05-12 13:40:00'),
-(16,16,6,12,4,'Good business apartment.','2025-05-14 14:50:00'),
-(17,17,7,14,4,'Nice seaside apartment.','2025-05-16 15:00:00'),
-(18,18,8,16,4,'Modern and clean flat.','2025-05-18 16:10:00'),
-(19,19,9,18,5,'Loved the heritage home.','2025-05-20 17:20:00'),
-(20,20,10,20,3,'Budget room, good for price.','2025-05-22 18:30:00');
+(4,5,2,4,4,'Enjoyed the skyline view.','2025-02-15 14:20:00'),
+(5,6,3,6,5,'Artistic and cozy studio.','2025-02-23 15:45:00'),
+(6,7,4,7,5,'Excellent host and flat.','2025-03-14 16:30:00'),
+(7,8,4,8,3,'Room was okay, bit small.','2025-03-19 18:10:00'),
+(8,9,5,9,4,'Compact but convenient stay.','2025-04-04 19:00:00'),
+(9,11,6,11,5,'Loved the beach hut!','2025-05-05 09:00:00'),
+(10,12,6,12,4,'Good business apartment.','2025-05-07 10:10:00'),
+(11,13,7,13,4,'Great loft, good for work.','2025-05-15 11:20:00'),
+(12,14,7,14,4,'Nice seaside apartment.','2025-06-04 12:30:00'),
+(13,15,8,15,5,'Beautiful canal house.','2025-06-10 13:40:00'),
+(14,16,8,16,4,'Modern and clean flat.','2025-06-13 14:50:00'),
+(15,17,9,17,5,'Luxury stay with marina view.','2025-06-19 15:00:00'),
+(16,18,9,18,5,'Loved the heritage home.','2025-07-05 16:10:00'),
+(17,19,10,19,4,'Nice Kensington flat.','2025-07-14 17:20:00'),
+(18,20,10,20,3,'Budget room, good for price.','2025-07-19 18:30:00'),
+(19,1,3,5,4,'Second stay, the view is still great.','2025-08-05 10:00:00'),
+(20,3,7,13,4,'Central and quiet, would book again.','2025-08-13 12:00:00');
 
 -- =========================================================
 -- 13) FAVORITES (20 rows, unique guest–property pairs)
@@ -497,7 +466,7 @@ INSERT INTO messages (id, sender_id, receiver_id, message, sent_at) VALUES
 -- =========================================================
 INSERT INTO complaints (id, booking_id, user_id, complaint_text, resolved) VALUES
 (1,4,4,'Booking was cancelled by host late.',0),
-(2,10,10,'Room was smaller than expected.',1),
+(2,10,10,'Refund for the cancelled booking took too long.',1),
 (3,1,1,'Heating did not work on first night.',1),
 (4,2,2,'Noise from street at night.',0),
 (5,3,3,'WiFi speed was slower than listed.',1),

@@ -1,12 +1,10 @@
 # Airbnb_DB
-IU University of Applied Science (Educational Project- Database of Airbnb)
+IU International University of Applied Sciences: educational project, a database for an Airbnb-style platform.
 
+A relational database inspired by the core functionality of the Airbnb platform. The project covers schema design, referential integrity, data seeding, integrity tests and analytical queries for an accommodation marketplace.
 
-A professionally modeled relational database system inspired by core Airbnb platform functionality. This project demonstrates production-level schema design, relational integrity, data seeding, and query structuring for a modern accommodation marketplace.
-
-[![MySQL](https://img.shields.io/badge/MySQL-8.x-blue.svg)](https://www.mysql.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue.svg)](https://www.mysql.com/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 # Design
 <img width="1275" height="750" alt="image" src="https://github.com/user-attachments/assets/85154590-7309-4208-9ac3-3ba103a78ab3" />
@@ -84,20 +82,21 @@ Implemented via:
 - `FOREIGN KEY` constraints
 - `ON DELETE CASCADE` rules
 - Unique indexes for many-to-many tables
+- `CHECK` constraints (valid dates, prices, ratings and booking status)
 
 ### ✓ Clean Data Seeding
 
-The `seed.sql` file provides:
+The `seed.sql` file provides consistent demo data:
 
-- **20 users**
-- **10 hosts**
-- **20 guests**
-- **20 properties**
-- **20 bookings**
-- **20 payments**
-- Amenities, wishlists, commissions, reviews, etc.
+- **20 users** (passwords stored as bcrypt hashes; demo password: `password123`)
+- **10 hosts** and **20 guests** (users 1–10 are both host and guest)
+- **20 properties** in 14 cities
+- **24 bookings** (20 completed, 2 cancelled, 2 upcoming), with prices calculated as nights × nightly rate
+- **24 payments** and **24 commission records** (one per booking)
+- **20 reviews**, each written by a guest after a completed stay
+- Amenities, calendars, wishlists, favorites, messages, complaints, verifications, social profiles and referrals (20+ rows each)
 
-Suitable for analytics queries immediately after seeding.
+The script can be re-run at any time: it empties all tables first.
 
 ### ✓ Business Logic Coverage
 
@@ -116,9 +115,11 @@ Includes financial and operational entities:
 ```
 Airbnb_DB/
 │
+├── Docs/           # Phase 1 (conception) and Phase 2 (development) reports
 ├── schema.sql      # Full relational schema with constraints
 ├── seed.sql        # Data seeding for demo + testing
-├── queries.sql     # Sample business & analytical queries
+├── queries.sql     # Integrity test cases + business & analytical queries
+├── LICENSE         # MIT License
 └── README.md       # Project documentation
 ```
 
@@ -166,8 +167,8 @@ No frameworks or stored procedures are required. The system is implemented using
 - **InnoDB** storage engine for FK support
 
 ### Compatibility:
-- ✅ Tested on **MySQL 8.x**
-- ✅ Should run on **MariaDB ≥ 10.4** with minimal/no adaptation
+- ✅ Tested on **MySQL 8.0** (8.0.16+ is required for `CHECK` constraints)
+- Should also run on **MariaDB 10.4+** (not tested with the current version)
 
 ---
 
@@ -175,7 +176,7 @@ No frameworks or stored procedures are required. The system is implemented using
 
 ### Prerequisites
 
-- MySQL 8.x or MariaDB 10.4+
+- MySQL 8.0.16+ or MariaDB 10.4+
 - Command-line access to MySQL client
 
 ### Step 1: Create & Load Schema
@@ -200,16 +201,30 @@ mysql -u root -p < queries.sql
 
 ## 📊 Example Queries
 
-The project includes production-relevant analytical queries such as:
+`queries.sql` is split into two parts.
 
-- 🏆 **Top-rated properties per city**
-- 💰 **Most profitable hosts**
+**Part A: integrity test cases.** Tests 4–8 should return no rows:
+
+1. Every completed booking has a payment
+2. Host → property → booking chain is intact
+3. Commission matches the booking total
+4. Booking price = nights × nightly rate
+5. Payments match the booking total
+6. No overlapping bookings for the same property
+7. Reviews come only from guests with a completed stay
+8. Booked nights are never shown as available
+
+**Part B: business & analytical queries**
+
+- 🏙️ **Listings in a given city**
+- 🏆 **Top-rated property per city**
+- 💰 **Most profitable hosts** (net of platform fees)
 - 📈 **Monthly platform revenue**
-- 📅 **Guest booking frequencies**
+- 📅 **Guest booking frequency**
 - 💬 **Messaging activity**
-- 🔥 **Commission vs. payout heatmaps**
-
-These are valuable for **data teams** and **business intelligence**.
+- 🔁 **Commission vs. host payout per booking**
+- 🗓️ **Availability check for a date range**
+- ⭐ **Review rating distribution**
 
 ---
 
@@ -219,15 +234,18 @@ The database ensures:
 
 - `AUTO_INCREMENT` identities for primary keys
 - Cascading deletions for cleanup
+- One host profile and one guest profile per user
 - Unique guest-property favorite & wishlist pairs
+- One calendar entry per property per day
+- One commission record per booking
 - Many-to-many amenity relationships
-- Check constraints on review ratings
+- Check constraints on ratings, prices, booking dates and booking status
 
 ---
 
 ## 🔮 Future Enhancements
 
-Potential production-level extensions:
+Possible extensions:
 
 - **Postgres migration** + partitioning
 - **Read replicas** for analytics
